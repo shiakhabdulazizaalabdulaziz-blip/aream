@@ -61,14 +61,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
+      gap: 14px;
     }
 
     .btn-menu {
@@ -84,33 +77,17 @@
       align-items: center;
       gap: 7px;
       transition: 0.2s;
+      flex-shrink: 0;
     }
 
     .btn-menu:hover {
       background: var(--emerald-50);
     }
 
-    .btn-login-nav {
-      background: var(--emerald-900);
-      color: #fff;
-      border: none;
-      padding: 10px 20px;
-      border-radius: 12px;
-      font-weight: 800;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition: 0.2s;
-      box-shadow: 0 4px 12px rgba(6, 78, 59, 0.18);
-    }
-
-    .btn-login-nav:hover {
-      background: var(--emerald-700);
-    }
-
     .logos-group {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       min-width: 0;
     }
 
@@ -122,20 +99,20 @@
     }
 
     .brand-title h1 {
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       font-weight: 800;
       color: var(--emerald-900);
     }
 
     .brand-title span {
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       color: var(--gold-600);
       font-weight: 700;
     }
 
     .logo-box {
-      width: 50px;
-      height: 50px;
+      width: 54px;
+      height: 54px;
       border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--border);
@@ -666,6 +643,10 @@
       .brand-title {
         display: none;
       }
+      .logo-box {
+        width: 58px;
+        height: 58px;
+      }
       .hero-card h2 {
         font-size: 1.55rem;
       }
@@ -677,10 +658,7 @@
   <!-- الهيدر -->
   <header>
     <div class="header-inner">
-      <div class="header-actions">
-        <button type="button" class="btn-menu" onclick="openDrawer()" aria-label="فتح القائمة">☰ القائمة</button>
-        <button type="button" class="btn-login-nav" onclick="showPage('login')">تسجيل الدخول</button>
-      </div>
+      <button type="button" class="btn-menu" onclick="openDrawer()" aria-label="فتح القائمة">☰ القائمة</button>
 
       <div class="logos-group">
         <div class="brand-title">
