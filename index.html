@@ -224,9 +224,15 @@
       color: #fff;
     }
 
-    .drawer-login-btn {
+    .drawer-actions {
       margin-top: auto;
-      background: var(--gold-500);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .drawer-login-btn {
+      background: var(--emerald-900);
       color: #fff;
       border: none;
       padding: 13px 16px;
@@ -237,6 +243,21 @@
     }
 
     .drawer-login-btn:hover {
+      background: var(--emerald-700);
+    }
+
+    .drawer-register-btn {
+      background: var(--gold-500);
+      color: #fff;
+      border: none;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .drawer-register-btn:hover {
       background: var(--gold-600);
     }
 
@@ -353,6 +374,17 @@
       color: var(--emerald-900);
       border: none;
       padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      padding: 11px 22px;
       border-radius: 12px;
       font-size: 1rem;
       font-weight: 800;
@@ -540,9 +572,32 @@
       background: #15803d;
     }
 
-    .login-wrapper {
-      max-width: 460px;
+    .auth-wrapper {
+      max-width: 480px;
       margin: 8px auto 28px;
+    }
+
+    .auth-switch {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .auth-tab {
+      padding: 11px;
+      border-radius: 12px;
+      border: 1.5px solid var(--emerald-800);
+      background: #fff;
+      color: var(--emerald-900);
+      font-weight: 800;
+      font-size: 0.96rem;
+      cursor: pointer;
+    }
+
+    .auth-tab.active {
+      background: var(--emerald-900);
+      color: #fff;
     }
 
     .login-card h2 {
@@ -593,22 +648,37 @@
       margin-bottom: 6px;
     }
 
-    .form-group input {
+    .form-group input,
+    .form-group select {
       width: 100%;
       padding: 12px 14px;
       border: 1.5px solid var(--border);
       border-radius: 12px;
       font-size: 1rem;
       outline: none;
+      background: #fff;
     }
 
-    .form-group input:focus {
+    .form-group input:focus,
+    .form-group select:focus {
       border-color: var(--emerald-800);
     }
 
     .btn-submit-login {
       width: 100%;
       background: var(--emerald-900);
+      color: #fff;
+      border: none;
+      padding: 13px;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-submit-register {
+      width: 100%;
+      background: var(--gold-500);
       color: #fff;
       border: none;
       padding: 13px;
@@ -655,7 +725,7 @@
 </head>
 <body>
 
-  <!-- الهيدر -->
+  <!-- الهيدر (زر القائمة + الشعاران فقط للحفاظ على التوازن) -->
   <header>
     <div class="header-inner">
       <button type="button" class="btn-menu" onclick="openDrawer()" aria-label="فتح القائمة">☰ القائمة</button>
@@ -691,7 +761,10 @@
     <button type="button" class="drawer-item" data-page="services" onclick="navigateDrawer('services')">الخدمات</button>
     <button type="button" class="drawer-item" data-page="contact" onclick="navigateDrawer('contact')">تواصل معنا</button>
 
-    <button type="button" class="drawer-login-btn" onclick="navigateDrawer('login')">بوابة تسجيل الدخول</button>
+    <div class="drawer-actions">
+      <button type="button" class="drawer-login-btn" onclick="navigateDrawer('login')">بوابة تسجيل الدخول</button>
+      <button type="button" class="drawer-register-btn" onclick="navigateDrawer('register')">تسجيل جديد</button>
+    </div>
   </aside>
 
   <main>
@@ -704,6 +777,7 @@
         <p>منصة تعليمية وإدارية لمتابعة الحفظ والمراجعة، الحضور والانصراف، إصدار الشهادات، والتواصل الفوري مع أولياء الأمور.</p>
         <div class="hero-actions">
           <button type="button" class="btn-gold" onclick="showPage('login')">دخول المنصه</button>
+          <button type="button" class="btn-ghost-light" onclick="showPage('register')">تسجيل جديد</button>
           <button type="button" class="btn-outline-light" onclick="showPage('achievements')">استعراض المنجزات</button>
         </div>
       </div>
@@ -776,7 +850,7 @@
       <h2 class="section-title">الخدمات الإلكترونية</h2>
       <div class="grid-2">
         <div class="card service-card"><h3>إصدار الشهادات</h3><button type="button" class="btn-service" onclick="showPage('login')">تسجيل الدخول لإكمال الطلب</button></div>
-        <div class="card service-card"><h3>طلب تسجيل طالب</h3><button type="button" class="btn-service" onclick="showPage('login')">تسجيل الدخول لإكمال الطلب</button></div>
+        <div class="card service-card"><h3>طلب تسجيل طالب</h3><button type="button" class="btn-service" onclick="showPage('register')">تسجيل جديد لإكمال الطلب</button></div>
         <div class="card service-card"><h3>طلب معلومات</h3><button type="button" class="btn-service" onclick="showPage('login')">تسجيل الدخول لإكمال الطلب</button></div>
         <div class="card service-card"><h3>طلب استعلام</h3><button type="button" class="btn-service" onclick="showPage('login')">تسجيل الدخول لإكمال الطلب</button></div>
       </div>
@@ -802,7 +876,12 @@
 
     <!-- 6. تسجيل الدخول -->
     <section id="login" class="page-section">
-      <div class="login-wrapper">
+      <div class="auth-wrapper">
+        <div class="auth-switch">
+          <button type="button" class="auth-tab active" onclick="showPage('login')">تسجيل الدخول</button>
+          <button type="button" class="auth-tab" onclick="showPage('register')">تسجيل جديد</button>
+        </div>
+
         <div class="card login-card">
           <h2>بوابة تسجيل الدخول</h2>
           <p class="subtitle">اختر دورك للدخول إلى لوحة المتابعة الخاصة بك.</p>
@@ -831,6 +910,53 @@
           <div class="temp-teacher-note">
             <strong>تنويه المعلم المؤقت:</strong> إذا كُنت طالباً مُكلَّفاً بوضع «معلم مؤقت» لـ 24 ساعة، يُرجى استخدام حساب الطالب الخاص بك وسوف تفتح لك صلاحيات التكليف تلقائياً.
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. تسجيل جديد -->
+    <section id="register" class="page-section">
+      <div class="auth-wrapper">
+        <div class="auth-switch">
+          <button type="button" class="auth-tab" onclick="showPage('login')">تسجيل الدخول</button>
+          <button type="button" class="auth-tab active" onclick="showPage('register')">تسجيل جديد</button>
+        </div>
+
+        <div class="card login-card">
+          <h2>تسجيل جديد</h2>
+          <p class="subtitle">أنشئ طلب تسجيل جديد في مجمع حلقات محمد بن سعد آل عارم.</p>
+
+          <form onsubmit="handleRegister(event)">
+            <div class="form-group">
+              <label for="fullName">الاسم الكامل</label>
+              <input type="text" id="fullName" placeholder="أدخل الاسم الثلاثي أو الرباعي" required />
+            </div>
+
+            <div class="form-group">
+              <label for="regRole">نوع الحساب</label>
+              <select id="regRole" required>
+                <option value="student">طالب</option>
+                <option value="parent">ولي أمر</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">رقم الجوال</label>
+              <input type="tel" id="phone" placeholder="05XXXXXXXX" required />
+            </div>
+
+            <div class="form-group">
+              <label for="regEmail">البريد الإلكتروني</label>
+              <input type="email" id="regEmail" placeholder="example@domain.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="regPassword">رمز المرور</label>
+              <input type="password" id="regPassword" placeholder="اختر رمز مرور قوي" required />
+            </div>
+
+            <button type="submit" class="btn-submit-register">إرسال طلب تسجيل جديد</button>
+          </form>
         </div>
       </div>
     </section>
@@ -887,9 +1013,16 @@
       alert('بوابة تسجيل الدخول جاهزة للربط مع قاعدة بيانات Firebase في المرحلة القادمة.');
     }
 
+    function handleRegister(event) {
+      event.preventDefault();
+      alert('تم استلام طلب التسجيل الجديد مبدئياً، وسيتم ربطه بقاعدة بيانات Firebase قريباً.');
+    }
+
     function openWhatsApp() {
       window.open('https://wa.me/966552010256', '_blank', 'noopener,noreferrer');
     }
   </script>
 </body>
 </html>
+
+      
